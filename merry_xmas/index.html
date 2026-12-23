@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Jerry — Merry Christmas &amp; Happy New Year</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="home">
+  <div class="aurora-bg" aria-hidden="true"></div>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Step 1: Security PIN Gate (0225) -->
+  <section id="pin-screen" class="pin-screen" aria-label="Security Check">
+    <div id="pin-card" class="pin-card">
+      <div class="pin-icon" aria-hidden="true">🔐</div>
+      <h1 class="pin-title">For Jerry Only</h1>
+      <p class="pin-subtitle">Enter the 4-digit PIN to unwrap your Christmas &amp; New Year surprise.</p>
+
+      <div class="pin-dots" aria-label="PIN progress">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+      <div id="pin-hint" class="pin-hint"></div>
+      <div id="pin-error" class="pin-error" role="alert"></div>
+
+      <div class="keypad" role="group" aria-label="PIN keypad">
+        <button type="button" class="key-btn" data-key="1">1</button>
+        <button type="button" class="key-btn" data-key="2">2</button>
+        <button type="button" class="key-btn" data-key="3">3</button>
+        <button type="button" class="key-btn" data-key="4">4</button>
+        <button type="button" class="key-btn" data-key="5">5</button>
+        <button type="button" class="key-btn" data-key="6">6</button>
+        <button type="button" class="key-btn" data-key="7">7</button>
+        <button type="button" class="key-btn" data-key="8">8</button>
+        <button type="button" class="key-btn" data-key="9">9</button>
+        <button type="button" class="key-btn key-action" id="key-clear">Clear</button>
+        <button type="button" class="key-btn" data-key="0">0</button>
+        <button type="button" class="key-btn key-action" id="key-back" aria-label="Backspace">⌫</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step 2: Unlocked Christmas Tree & 4 Presents -->
+  <div id="main-scene" class="app-shell hidden">
+    <header class="top-bar">
+      <span class="brand-badge">🎄 For Jerry • 2026–2027</span>
+      <button type="button" id="lock-btn" class="btn-ghost">🔒 Lock</button>
+    </header>
+
+    <main>
+      <section class="hero-header">
+        <span class="hero-eyebrow">Season's Greetings</span>
+        <h1 id="hero-title" class="hero-title">Merry Christmas &amp; Happy New Year</h1>
+        <p id="hero-subtitle" class="hero-subtitle"></p>
+        <div class="tree-instruction">✨ Tap any photo or note on the tree to view it bigger</div>
+      </section>
+
+      <!-- Christmas Tree with 7 Photo Ornaments + 3 Message Ornaments -->
+      <section class="tree-stage" aria-label="Interactive Christmas Tree">
+        <div class="tree-wrapper">
+          <svg class="tree-svg" viewBox="0 0 400 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Purple and evergreen Christmas tree">
+            <defs>
+              <linearGradient id="pineGrad1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1e7a4e" />
+                <stop offset="100%" stop-color="#0f3d28" />
+              </linearGradient>
+              <linearGradient id="pineGrad2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#165b3b" />
+                <stop offset="100%" stop-color="#0b2e1e" />
+              </linearGradient>
+              <linearGradient id="starGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fef08a" />
+                <stop offset="100%" stop-color="#eab308" />
+              </linearGradient>
+              <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="rgba(245, 208, 97, 0.7)" />
+                <stop offset="100%" stop-color="rgba(245, 208, 97, 0)" />
+              </radialGradient>
+            </defs>
+
+            <!-- Tree Trunk -->
+            <rect x="174" y="378" width="52" height="54" rx="8" fill="#4a2c1d" />
+            <ellipse cx="200" cy="432" rx="95" ry="14" fill="rgba(139, 92, 246, 0.25)" />
+
+            <!-- Tree Tiers -->
+            <polygon points="200,190 42,385 358,385" fill="url(#pineGrad2)" />
+            <polygon points="200,128 68,295 332,295" fill="url(#pineGrad1)" />
+            <polygon points="200,70 100,210 300,210" fill="url(#pineGrad1)" />
+
+            <!-- Subtle Violet Garland Ribbons -->
+            <path d="M135 168 Q200 202 265 168" fill="none" stroke="rgba(196, 181, 253, 0.5)" stroke-width="3" stroke-linecap="round" />
+            <path d="M100 250 Q200 296 300 250" fill="none" stroke="rgba(245, 208, 97, 0.45)" stroke-width="3" stroke-linecap="round" />
+            <path d="M70 338 Q200 392 330 338" fill="none" stroke="rgba(196, 181, 253, 0.5)" stroke-width="3" stroke-linecap="round" />
+
+            <!-- Star on Top -->
+            <circle cx="200" cy="46" r="36" fill="url(#starGlow)" />
+            <polygon points="200,16 208,36 230,37 213,50 219,71 200,59 181,71 187,50 170,37 192,36" fill="url(#starGrad)" />
+
+            <!-- Twinkling Fairy Lights -->
+            <circle class="fairy-light" cx="165" cy="145" r="3.5" fill="#fde68a" />
+            <circle class="fairy-light" cx="235" cy="150" r="3.5" fill="#d8b4fe" />
+            <circle class="fairy-light" cx="130" cy="228" r="4" fill="#d8b4fe" />
+            <circle class="fairy-light" cx="270" cy="230" r="4" fill="#fde68a" />
+            <circle class="fairy-light" cx="198" cy="225" r="3.5" fill="#f0abfc" />
+            <circle class="fairy-light" cx="95" cy="318" r="4" fill="#fde68a" />
+            <circle class="fairy-light" cx="305" cy="322" r="4" fill="#d8b4fe" />
+            <circle class="fairy-light" cx="185" cy="315" r="3.5" fill="#f0abfc" />
+            <circle class="fairy-light" cx="245" cy="355" r="3.5" fill="#fde68a" />
+          </svg>
+
+          <!-- Dynamic Ornaments Container (7 photos + 3 messages) -->
+          <div id="ornaments-layer" class="ornaments-layer"></div>
+        </div>
+      </section>
+
+      <!-- 4 Clickable Presents Under the Tree -->
+      <section class="presents-section" aria-label="Presents under the tree">
+        <div class="presents-grid">
+          <a href="gift-letter.html" class="present-card">
+            <div class="gift-box gift-theme-1">
+              <div class="gift-bow"></div>
+              <div class="gift-lid"></div>
+            </div>
+            <span class="present-label">Present 1</span>
+          </a>
+
+          <a href="gift-song.html" class="present-card">
+            <div class="gift-box gift-theme-2">
+              <div class="gift-bow"></div>
+              <div class="gift-lid"></div>
+            </div>
+            <span class="present-label">Present 2</span>
+          </a>
+
+          <a href="gift-envelopes.html" class="present-card">
+            <div class="gift-box gift-theme-3">
+              <div class="gift-bow"></div>
+              <div class="gift-lid"></div>
+            </div>
+            <span class="present-label">Present 3</span>
+          </a>
+
+          <a href="gift-bouquet.html" class="present-card">
+            <div class="gift-box gift-theme-4">
+              <div class="gift-bow"></div>
+              <div class="gift-lid"></div>
+            </div>
+            <span class="present-label">Present 4</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+       Merry Christmas 2026 &amp; Happy New Year 2027 from Sachilette Ganda! 🎁
+    </footer>
+  </div>
+
+  <!-- Lightbox Modal for Tree Photos & Messages -->
+  <div id="ornament-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button type="button" id="modal-close" class="modal-close" aria-label="Close">✕</button>
+      <img id="modal-photo" class="modal-photo hidden" src="" alt="" />
+      <span id="modal-tag" class="modal-tag"></span>
+      <h2 id="modal-title" class="modal-title"></h2>
+      <p id="modal-text" class="modal-text"></p>
+      <div class="modal-nav">
+        <button type="button" id="modal-prev" class="btn-ghost">← Previous</button>
+        <button type="button" id="modal-next" class="btn-ghost">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

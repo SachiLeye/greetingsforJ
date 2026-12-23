@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Present 3: 4 Envelopes for Jerry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="envelopes">
+  <div class="aurora-bg" aria-hidden="true"></div>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <a href="index.html" class="btn-ghost">← Back to Tree</a>
+      <span class="brand-badge">💌 Present 3 of 4</span>
+    </header>
+
+    <main class="page-container">
+      <section class="glass-panel">
+        <header class="page-header">
+          <span class="hero-eyebrow">Keep These Close</span>
+          <h1>4 Envelopes to Never Forget</h1>
+          <p>Tap each envelope to open a small note I hope you always carry with you.</p>
+        </header>
+
+        <div id="envelopes-grid" class="envelopes-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a href="gift-bouquet.html" class="btn-ghost">Next Present: Blue Bouquet →</a>
+    </footer>
+  </div>
+
+  <!-- Envelope Letter Modal -->
+  <div id="envelope-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="env-modal-title">
+    <div class="modal-card">
+      <button type="button" id="env-modal-close" class="modal-close" aria-label="Close">✕</button>
+      <span id="env-modal-tag" class="modal-tag"></span>
+      <h2 id="env-modal-title" class="modal-title"></h2>
+      <p id="env-modal-text" class="modal-text"></p>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

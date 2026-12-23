@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Present 2: A Song for Jerry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="song">
+  <div class="aurora-bg" aria-hidden="true"></div>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <a href="index.html" class="btn-ghost">← Back to Tree</a>
+      <span class="brand-badge">🎵 Present 2 of 4</span>
+    </header>
+
+    <main class="page-container">
+      <section class="glass-panel">
+        <header class="page-header">
+          <span class="hero-eyebrow">Press Play</span>
+          <h1>The Song That Reminds Me of You</h1>
+          <p>Every time I hear this, my mind wanders straight to you, Jerry.</p>
+        </header>
+
+        <div class="vinyl-stage">
+          <div id="vinyl-disc" class="vinyl-disc" aria-hidden="true"></div>
+
+          <div class="song-meta">
+            <h2 id="song-title"></h2>
+            <div id="song-artist" class="artist"></div>
+          </div>
+
+          <div id="song-player-mount" class="audio-box"></div>
+
+          <p id="song-why" class="modal-text" style="max-width: 560px;"></p>
+          <blockquote id="song-lyrics" class="lyrics-quote"></blockquote>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a href="gift-envelopes.html" class="btn-ghost">Next Present: 4 Envelopes →</a>
+    </footer>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
